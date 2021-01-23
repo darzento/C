@@ -1,5 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
 #include "InfixToPostfix.h"
-#include "Stack.h"
+#include "ListStack.h"
 
 int getOpPrev(char op)
 {
@@ -39,6 +43,7 @@ int whoPrecOp(char op1, char op2)
 
 void convertToRPNExp(char exp[])
 {
+    
     stack_t stack;
     int expLen = strlen(exp);
     char* convExp = (char*)malloc(expLen + 1);
@@ -48,7 +53,6 @@ void convertToRPNExp(char exp[])
 
     memset(convExp, 0, sizeof(char) * expLen + 1);
     stackInit(&stack);
-
     for (i = 0; i < expLen; i++)
     {
         tok = exp[i];
@@ -65,6 +69,7 @@ void convertToRPNExp(char exp[])
                     stackPush(&stack, tok);
                     break;
                 case ')':
+                    
                     while(1)
                     {
                         popOp = stackPop(&stack);
@@ -89,7 +94,7 @@ void convertToRPNExp(char exp[])
             }
         }
     }
-
+    
     while(!isEmpty(&stack))
     {
         convExp[idx++] = stackPop(&stack);

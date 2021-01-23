@@ -1,7 +1,7 @@
 #include <string.h>
 #include <ctype.h>
 #include "PostCalculator.h"
-#include "Stack.h"
+#include "ListStack.h"
 
 int evalRPNExp(char exp[])
 {
@@ -9,9 +9,8 @@ int evalRPNExp(char exp[])
     int expLen = strlen(exp);
     int i;
     char tok, op1, op2;
-
+    
     stackInit(&stack);
-
     for (i = 0; i < expLen; i++)
     {
         tok = exp[i];
