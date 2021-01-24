@@ -48,9 +48,9 @@ data_t queueDequeue(queue_t* pQueue)
         printf("Queue Memory Error!!\n");
         exit(-1);
     }
-
-    ret = pQueue->head->data;
+    
     delNode = pQueue->head;
+    ret = pQueue->head->data;
     pQueue->head = pQueue->head->next;
 
     free(delNode);
