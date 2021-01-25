@@ -45,7 +45,6 @@ void dequeAddTail(deque_t* pDeque, data_t data)
     newNode->data = data;
     newNode->prev = pDeque->tail;
 
-
     if (dequeIsEmpty(pDeque))
     {
         pDeque->head = newNode;
